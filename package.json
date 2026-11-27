@@ -1,0 +1,29 @@
+{
+  "name": "crm-testing-suite",
+  "version": "1.0.0",
+  "description": "CRM testing portfolio: SIT artefacts plus Playwright (UI + API + consistency) automation against the public EspoCRM demo.",
+  "license": "MIT",
+  "author": "Ammar Alkhatib",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=chromium",
+    "report": "playwright show-report",
+    "sweep": "tsx tools/sweep.ts",
+    "docs:build": "tsx tools/build-docs.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "exceljs": "^4.4.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

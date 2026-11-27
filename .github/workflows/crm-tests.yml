@@ -1,0 +1,33 @@
+name: CRM tests
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 3 * * *'   # nightly
+  workflow_dispatch:
+
+jobs:
+  playwright:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Run API, UI and consistency tests
+        run: npx playwright test
+      - name: Remove leftovers of failed runs
+        if: always()
+        run: npm run sweep
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
