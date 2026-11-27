@@ -1,6 +1,6 @@
 # CRM Testing Suite
 
-[![CRM tests](https://github.com/3mmario/crm-testing-suite/actions/workflows/crm-tests.yml/badge.svg)](https://github.com/3mmario/crm-testing-suite/actions/workflows/crm-tests.yml)
+[![CRM tests](https://github.com/ammaralkhatib-qa/crm-testing-suite/actions/workflows/crm-tests.yml/badge.svg)](https://github.com/ammaralkhatib-qa/crm-testing-suite/actions/workflows/crm-tests.yml)
 
 **CRM testing, end to end:** manual SIT artefacts (strategy, plan, risk and traceability matrices, 45 test cases) plus a Playwright + TypeScript suite that tests the lead-to-opportunity lifecycle through the **UI**, the **REST API** and the **consistency between the two**. The target is the public EspoCRM demo, so anyone can run it.
 
